@@ -16,7 +16,7 @@
 
     <header class="site-header">
         <a href="index.html" class="logo-container">
-            <svg class="jade-eye" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <svg class="jade-eye" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path d="M50 10 C80 10, 95 40, 95 50 C95 60, 80 90, 50 90 C20 90, 5 60, 5 50 C5 40, 20 10, 50 10 Z" fill="none" stroke="currentColor" stroke-width="6" />
                 <path d="M20 50 Q50 10 80 50 Q50 90 20 50 Z" fill="none" stroke="currentColor" stroke-width="4" />
                 <circle cx="50" cy="50" r="18" fill="currentColor" />
@@ -29,11 +29,28 @@
         <nav class="main-nav" aria-label="Основная навигация">
             <ul>
                 <li><a href="index.html">Главная</a></li>
-                <li><a href="dashboard.html">Дашборд</a></li>
-                <li><a href="catalog.html">Все расходы</a></li>
+                <li data-requires-auth class="hidden"><a href="dashboard.html">Дашборд</a></li>
+                <li data-requires-auth class="hidden"><a href="catalog.html">Все расходы</a></li>
+
                 <li><a href="contacts.html">Контакты</a></li>
-                <li><a href="login.html">Вход</a></li>
-                <li><button id="theme-toggle" class="theme-btn" title="Сменить тему">🌗</button></li>
+
+                <li data-requires-guest><a href="login.html">Вход</a></li>
+                <li data-requires-guest><a href="register.html">Регистрация</a></li>
+
+                <li data-requires-auth class="nav-divider hidden"></li>
+                <li data-requires-auth class="nav-user-wrapper hidden">
+                    <span id="nav-username" class="nav-username"></span>
+                    <a href="#" class="logout-btn" onclick="logout(); return false;">Выйти</a>
+                </li>
+
+                <li>
+                    <button id="theme-toggle" class="theme-btn" title="Сменить тему" aria-label="Сменить тему">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" opacity="0.35" />
+                            <path d="M18.5 14.5 A7 7 0 1 1 9.5 5.5 A5.5 5.5 0 0 0 18.5 14.5 Z" fill="currentColor" />
+                        </svg>
+                    </button>
+                </li>
             </ul>
         </nav>
     </header>
@@ -84,7 +101,7 @@
                 </div>
                 <div class="example-text">
                     <h3>2. Управляйте списком</h3>
-                    <p>Все ваши траты сгруппированы по категориям. Вы можете сортировать их по сумме или алфавиту. А с помощью иконок карандаша и корзины — редактировать названия категорий, менять комментарии к тратам или удалять их (с подтверждением, чтобы не удалить лишнего).</p>
+                    <p>Все ваши траты сгруппированы по категориям. Вы можете сортировать их по сумме или алфавиту. А с помощью иконок карандаша и корзины — редактировать названия категорий, менять комментарии к тратам или удалять их.</p>
                 </div>
             </article>
 
@@ -102,7 +119,7 @@
     </main>
 
     <footer class="site-footer">
-        <p>&copy; 2025 The Jade Eye.</p>
+        <p>&copy; 2026 The Jade Eye.</p>
     </footer>
 
     <script src="js/auth.js"></script>

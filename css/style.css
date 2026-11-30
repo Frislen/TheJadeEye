@@ -1146,3 +1146,41 @@ button {
     font-size: 0.85rem;
     text-decoration: none;
 }
+/* ===== Шапка: Авторизованный пользователь ===== */
+.nav-divider {
+    width: 1px;
+    height: 20px;
+    background-color: var(--border);
+    margin: 0 0.5rem;
+    list-style: none;
+}
+
+.nav-user-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    list-style: none;
+}
+
+.nav-username {
+    color: var(--text);
+    font-weight: 500;
+    font-size: 0.9rem;
+    background: var(--surface-2);
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.logout-btn {
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color var(--transition);
+}
+
+    .logout-btn:hover {
+        color: var(--danger);
+    }

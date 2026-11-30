@@ -29,10 +29,20 @@
         <nav class="main-nav" aria-label="Основная навигация">
             <ul>
                 <li><a href="index.html">Главная</a></li>
-                <li><a href="dashboard.html">Дашборд</a></li>
-                <li><a href="catalog.html">Все расходы</a></li>
+                <li data-requires-auth class="hidden"><a href="dashboard.html">Дашборд</a></li>
+                <li data-requires-auth class="hidden"><a href="catalog.html">Все расходы</a></li>
+
                 <li><a href="contacts.html" aria-current="page">Контакты</a></li>
-                <li><a href="login.html">Вход</a></li>
+
+                <li data-requires-guest><a href="login.html">Вход</a></li>
+                <li data-requires-guest><a href="register.html">Регистрация</a></li>
+
+                <li data-requires-auth class="nav-divider hidden"></li>
+                <li data-requires-auth class="nav-user-wrapper hidden">
+                    <span id="nav-username" class="nav-username"></span>
+                    <a href="#" class="logout-btn" onclick="logout(); return false;">Выйти</a>
+                </li>
+
                 <li>
                     <button id="theme-toggle" class="theme-btn" title="Сменить тему" aria-label="Сменить тему">
                         <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
@@ -75,13 +85,13 @@
             <div class="mt-2 border-top contact-info">
                 <p><strong>Адрес:</strong> ул. Пушкина, дом Колотушкина</p>
                 <p><strong>Телефон:</strong> +7 (999) 000-00-00</p>
-                <p><strong>Режим работы:</strong> когда-нибудь</p>
+                <p><strong>Режим работы:</strong> 24/7</p>
             </div>
         </div>
     </main>
 
     <footer class="site-footer">
-        <p>&copy; 2025 The Jade Eye.</p>
+        <p>&copy; 2026 The Jade Eye.</p>
     </footer>
 
     <script src="js/auth.js"></script>
