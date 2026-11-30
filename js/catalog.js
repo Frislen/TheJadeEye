@@ -12,7 +12,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     async function loadExpenses() {
         try {
-            const res = await fetch('http://127.0.0.1:8000/api/expenses', {
+            const res = await fetch('https://thejadeeye.onrender.com/api/expenses', {
                 headers: { 'Authorization': `Bearer ${token}` }
             });
             if (res.status === 401) { logout(); return; }
@@ -57,7 +57,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     window.deleteExp = async function(id) {
         if (!confirm('Удалить этот расход?')) return;
         try {
-            const res = await fetch(`http://127.0.0.1:8000/api/expenses/${id}`, {
+            const res = await fetch(`https://thejadeeye.onrender.com/api/expenses/${id}`, {
                 method: 'DELETE',
                 headers: { 'Authorization': `Bearer ${token}` }
             });

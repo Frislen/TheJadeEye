@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     window.updateChartTheme = () => { if (chartInstance) updateChart(); };
 
     async function fetchAPI(endpoint, options = {}) {
-        const res = await fetch(`http://127.0.0.1:8000/api${endpoint}`, {
+        const res = await fetch(`https://thejadeeye.onrender.com/api${endpoint}`, {
             ...options,
             headers: {
                 'Content-Type': 'application/json',
