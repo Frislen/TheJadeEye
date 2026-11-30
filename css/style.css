@@ -1,0 +1,1148 @@
+/* ===== Темы и Шрифты ===== */
+:root {
+    --font-heading: 'Marcellus', serif;
+    --font-body: 'Inter', sans-serif;
+    --radius: 12px;
+    --transition: 0.3s ease;
+}
+
+.dark-theme {
+    --bg: #121212;
+    --surface: #1e1e1e;
+    --surface-2: #2a2a2a;
+    --border: #333;
+    --text: #f0f0f0;
+    --muted: #999;
+    --accent: #00e5ff;
+    --accent-text: #00e5ff;
+    --accent-glow: rgba(0, 229, 255, 0.4);
+    --danger: #ff5252;
+}
+
+.light-theme {
+    --bg: #fff5ee;
+    --surface: #ffffff;
+    --surface-2: #ffe8d6;
+    --border: #f0d5c0;
+    --text: #3e2723;
+    --muted: #8d6e63;
+    --accent: #00b4d8;
+    --accent-text: #006d7a;
+    --accent-glow: rgba(0, 180, 216, 0.2);
+    --danger: #d32f2f;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background var(--transition), color var(--transition);
+    overflow-x: hidden;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+
+a {
+    color: var(--accent-text);
+    text-decoration: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* ===== Шапка и Логотип ===== */
+.site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.8rem 2rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: background var(--transition);
+}
+
+.logo-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    height: 60px;
+    padding: 0 1rem;
+}
+
+.jade-eye {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    color: var(--accent);
+    opacity: 0.35;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -58%) rotate(-10deg);
+    z-index: 1;
+    filter: drop-shadow(0 0 8px var(--accent-glow));
+    transition: opacity var(--transition), filter var(--transition), color var(--transition);
+}
+
+.logo-container:hover .jade-eye {
+    opacity: 0.9;
+    filter: drop-shadow(0 0 15px var(--accent));
+}
+
+.logo-text {
+    position: relative;
+    z-index: 2;
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    transition: color var(--transition), text-shadow var(--transition);
+}
+
+.dark-theme .logo-text {
+    color: #ffffff;
+    text-shadow: 0 0 5px var(--accent), 0 0 10px var(--accent), 0 0 20px var(--accent), 0 0 40px var(--accent);
+}
+
+.light-theme .logo-text {
+    color: #1a1a1a;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+.light-theme .jade-eye {
+    color: #5d4037;
+    opacity: 0.2;
+    filter: none;
+}
+
+/* ===== Навигация ===== */
+.main-nav ul {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    list-style: none;
+}
+
+.main-nav a {
+    color: var(--text);
+    font-weight: 500;
+    transition: color var(--transition);
+}
+
+    .main-nav a:hover {
+        color: var(--accent-text);
+    }
+
+    .main-nav a[aria-current="page"] {
+        color: var(--accent-text);
+        font-weight: 700;
+    }
+
+/* ===== Кнопка смены темы ===== */
+.theme-btn {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 50%;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    transition: all var(--transition);
+}
+
+    .theme-btn:hover {
+        background: var(--border);
+        color: var(--accent-text);
+        border-color: var(--accent);
+    }
+
+    .theme-btn svg {
+        width: 20px;
+        height: 20px;
+        display: block;
+        transition: transform var(--transition);
+    }
+
+    .theme-btn:hover svg {
+        transform: rotate(-15deg);
+    }
+
+/* ===== Основной контент ===== */
+main {
+    flex: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+/* ===== Фоновые блобы ===== */
+.bg-decorations {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.blob {
+    position: absolute;
+    border: 1.5px solid var(--accent);
+    opacity: 0.15;
+    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+
+.blob-1 {
+    width: 600px;
+    height: 600px;
+    top: -10%;
+    left: -10%;
+    animation-name: morph, float-1;
+    animation-duration: 15s, 25s;
+}
+
+.blob-2 {
+    width: 450px;
+    height: 450px;
+    bottom: -15%;
+    right: -10%;
+    animation-name: morph, float-2;
+    animation-duration: 18s, 22s;
+    animation-delay: -5s, -5s;
+}
+
+.blob-3 {
+    width: 300px;
+    height: 300px;
+    top: 15%;
+    right: 15%;
+    opacity: 0.08;
+    animation-name: morph, float-3;
+    animation-duration: 12s, 28s;
+    animation-delay: -8s, -8s;
+}
+
+@keyframes morph {
+    0% {
+        border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+    }
+
+    100% {
+        border-radius: 60% 40% 30% 70% / 50% 60% 40% 50%;
+    }
+}
+
+@keyframes float-1 {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    100% {
+        transform: translate(-40px, -40px) rotate(-10deg);
+    }
+}
+
+@keyframes float-2 {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    100% {
+        transform: translate(40px, 40px) rotate(10deg);
+    }
+}
+
+@keyframes float-3 {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    100% {
+        transform: translate(30px, -30px) rotate(5deg);
+    }
+}
+
+/* ===== Утилиты ===== */
+.hidden {
+    display: none !important;
+}
+
+.text-center {
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+}
+
+.example-link-wrapper {
+    text-align: right;
+    margin-bottom: 1rem;
+}
+
+.example-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--accent-text);
+    font-weight: 500;
+    line-height: 1;
+    transition: color var(--transition);
+}
+
+    .example-link svg {
+        width: 20px;
+        height: 20px;
+        flex-shrink: 0;
+        display: block;
+        transition: transform var(--transition);
+    }
+
+    .example-link:hover {
+        color: var(--accent);
+    }
+
+        .example-link:hover svg {
+            transform: translateX(2px);
+        }
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.login-card {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.mt-2 {
+    margin-top: 2rem;
+}
+
+.border-top {
+    border-top: 1px solid var(--border);
+    padding-top: 1rem;
+}
+
+.subtitle {
+    margin-bottom: 1rem;
+    color: var(--muted);
+}
+
+.contact-info p {
+    margin-bottom: 0.5rem;
+}
+
+.contact-slogan {
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--accent-text);
+    margin-bottom: 2rem;
+}
+
+/* ===== Сообщения об успехе ===== */
+.form-success {
+    color: #4caf50;
+    margin-top: 1rem;
+    font-weight: bold;
+}
+
+.currency-updated {
+    margin-top: 1rem;
+    margin-bottom: 0;
+    font-size: 0.8rem;
+}
+
+/* ===== Валидация форм (ПР2) ===== */
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    position: relative;
+}
+
+.error-msg {
+    color: var(--danger);
+    font-size: 0.8rem;
+    margin-top: 0.2rem;
+    display: none;
+    min-height: 1.2rem;
+}
+
+    .error-msg.visible {
+        display: block;
+    }
+
+input.invalid, select.invalid {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 2px rgba(255, 82, 82, 0.2);
+}
+
+input.valid, select.valid {
+    border-color: #4caf50;
+}
+
+/* ===== Виджет API (Курсы валют) ===== */
+.currency-widget {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.currency-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.5rem;
+}
+
+    .currency-header h2 {
+        margin: 0;
+        border: none;
+        font-size: 1.2rem;
+        color: var(--accent-text);
+    }
+
+.currency-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.currency-card {
+    background: var(--surface-2);
+    padding: 1rem;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid var(--border);
+}
+
+.currency-name {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+}
+
+.currency-value {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: var(--accent-text);
+}
+
+.loading-text {
+    color: var(--muted);
+    font-style: italic;
+}
+
+.error-text {
+    color: var(--danger);
+    font-weight: bold;
+}
+
+.refresh-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.3rem 0.8rem;
+    font-size: 0.8rem;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+    .refresh-btn:hover {
+        border-color: var(--accent);
+        color: var(--accent-text);
+    }
+
+/* ===== Страница About (Главная) ===== */
+.hero {
+    text-align: center;
+    padding: 4rem 1rem;
+    background: linear-gradient(135deg, var(--surface) 0%, rgba(30,30,30,0.5) 100%);
+    border-radius: var(--radius);
+    margin-bottom: 4rem;
+    border: 1px solid var(--border);
+    backdrop-filter: blur(5px);
+}
+
+    .hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        color: var(--accent-text);
+        text-shadow: 0 0 15px var(--accent-glow);
+    }
+
+    .hero p {
+        font-size: 1.2rem;
+        max-width: 800px;
+        margin: 0 auto 2rem auto;
+        color: var(--muted);
+    }
+
+/* ===== Зигзаг-сетка ===== */
+.section-title {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 4rem;
+    color: var(--accent-text);
+}
+
+.zigzag-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+    margin-bottom: 4rem;
+}
+
+.feature-card, .example-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    width: 100%;
+    transition: transform var(--transition), border-color var(--transition);
+}
+
+.feature-card {
+    padding: 3rem;
+    max-width: 600px;
+}
+
+    .feature-card:nth-child(odd) {
+        align-self: flex-start;
+        border-left: 4px solid var(--accent);
+    }
+
+    .feature-card:nth-child(even) {
+        align-self: flex-end;
+        border-right: 4px solid var(--accent);
+    }
+
+    .feature-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--accent);
+    }
+
+/* === SVG-иконки фич === */
+.feature-icon {
+    width: 72px;
+    height: 72px;
+    margin-bottom: 1.5rem;
+    display: block;
+    color: var(--accent);
+    transition: color var(--transition), filter var(--transition), transform var(--transition);
+}
+
+    .feature-icon svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+    }
+
+.feature-card:hover .feature-icon {
+    filter: drop-shadow(0 0 12px var(--accent-glow));
+    transform: translateY(-2px);
+}
+
+.light-theme .feature-icon {
+    color: var(--accent-text);
+}
+
+.feature-card h3 {
+    font-size: 1.5rem;
+    color: var(--accent-text);
+    margin-bottom: 1rem;
+}
+
+.feature-card p {
+    font-size: 1.1rem;
+    color: var(--text);
+    opacity: 0.9;
+}
+
+/* ===== Дашборд ===== */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+@media (min-width: 900px) {
+    .dashboard-grid {
+        grid-template-columns: 350px 1fr;
+    }
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+    .card h2 {
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+        color: var(--accent-text);
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 0.5rem;
+    }
+
+/* ===== Анимация появления ===== */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+    .reveal.active {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+/* ===== Формы ===== */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+label {
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: var(--font-body);
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+    input:focus, select:focus, textarea:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+button {
+    padding: 0.7rem;
+    border: none;
+    border-radius: 6px;
+    background: var(--accent);
+    color: #000;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity var(--transition), transform 0.1s;
+}
+
+    button:hover {
+        opacity: 0.85;
+    }
+
+    button:active {
+        transform: scale(0.98);
+    }
+
+/* Тултипы */
+.input-group {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+    .input-group input {
+        width: 100%;
+        padding-right: 2rem;
+    }
+
+.info-icon {
+    position: absolute;
+    right: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #000;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: help;
+}
+
+    .info-icon::after {
+        content: attr(data-tooltip);
+        position: absolute;
+        bottom: 130%;
+        right: 0;
+        background: #000;
+        color: #fff;
+        padding: 8px 12px;
+        border-radius: 6px;
+        font-size: 0.8rem;
+        font-weight: normal;
+        width: 200px;
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.2s;
+        z-index: 10;
+        pointer-events: none;
+    }
+
+    .info-icon:hover::after {
+        opacity: 1;
+        visibility: visible;
+    }
+
+/* Категории и расходы */
+.category-block {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+}
+
+.category-header {
+    background: var(--surface-2);
+    padding: 0.8rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    border-bottom: 1px solid var(--border);
+}
+
+.category-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.category-total {
+    color: var(--accent-text);
+}
+
+.expense-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--border);
+}
+
+    .expense-item:last-child {
+        border-bottom: none;
+    }
+
+.expense-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.expense-comment {
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+.expense-amount-text {
+    font-weight: 600;
+    color: var(--accent-text);
+}
+
+.expense-actions {
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+}
+
+.btn-icon {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.35rem;
+    box-shadow: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    border-radius: 6px;
+    transition: color var(--transition), background var(--transition);
+}
+
+    .btn-icon svg {
+        width: 18px;
+        height: 18px;
+        display: block;
+    }
+
+    .btn-icon:hover {
+        color: var(--accent-text);
+        background: var(--surface-2);
+    }
+
+.btn-delete {
+    color: var(--danger);
+}
+
+    .btn-delete:hover {
+        color: var(--danger);
+        background: rgba(255, 82, 82, 0.12);
+    }
+
+.chart-wrapper {
+    height: 300px;
+    position: relative;
+}
+
+.chart-empty-msg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--muted);
+}
+
+/* ===== Таблицы и списки ===== */
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+    .data-table th, .data-table td {
+        padding: 0.8rem;
+        text-align: left;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .data-table th {
+        color: var(--accent-text);
+        font-weight: 600;
+    }
+
+    .data-table tr:hover {
+        background: var(--surface-2);
+    }
+
+.table-category {
+    color: var(--accent-text);
+    font-weight: 600;
+}
+
+.table-comment {
+    color: var(--muted);
+    font-style: italic;
+}
+
+.table-amount {
+    font-weight: bold;
+}
+
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+    .list-header h2 {
+        margin: 0;
+        border: none;
+    }
+
+    .list-header select {
+        width: auto;
+    }
+
+.form-container {
+    max-width: 600px;
+}
+
+/* ===== Страница Example ===== */
+.example-card {
+    padding: 2rem;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+    .example-card:nth-child(odd) {
+        align-self: flex-start;
+        border-left: 4px solid var(--accent);
+    }
+
+    .example-card:nth-child(even) {
+        align-self: flex-end;
+        border-right: 4px solid var(--accent);
+    }
+
+@media (min-width: 768px) {
+    .example-card {
+        flex-direction: row;
+        align-items: center;
+    }
+
+        .example-card:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+    .example-visual, .example-text {
+        flex: 1;
+    }
+}
+
+.example-visual {
+    background: var(--bg);
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    padding: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 200px;
+}
+
+.example-text h3 {
+    color: var(--accent-text);
+    margin-bottom: 0.5rem;
+}
+
+.example-text p {
+    color: var(--muted);
+}
+
+/* Макеты внутри example.html */
+.mock-card {
+    width: 100%;
+    max-width: 250px;
+    margin: 0;
+    padding: 1rem;
+}
+
+.mock-title {
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.mock-divider {
+    margin: 1rem 0;
+    border: none;
+    border-top: 1px solid var(--border);
+}
+
+.mock-amount {
+    color: var(--accent-text);
+    font-weight: bold;
+}
+
+.mock-small {
+    color: var(--muted);
+}
+
+.mock-form input, .mock-form select {
+    margin-bottom: 0.5rem;
+    padding: 0.4rem;
+    font-size: 0.8rem;
+}
+
+.mock-form button {
+    padding: 0.4rem;
+    font-size: 0.8rem;
+    margin-top: 0.5rem;
+}
+
+.mock-category {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    width: 100%;
+    font-size: 0.8rem;
+}
+
+.mock-header {
+    background: var(--surface-2);
+    padding: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.mock-item {
+    padding: 0.5rem;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+}
+
+.mock-chart {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: conic-gradient(#e74c3c 0% 30%, #2ecc71 30% 70%, #9b59b6 70% 100%);
+    position: relative;
+}
+
+    .mock-chart::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 80px;
+        height: 80px;
+        background: var(--bg);
+        border-radius: 50%;
+    }
+
+/* ===== Подвал ===== */
+.site-footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    transition: background var(--transition);
+    z-index: 1;
+}
+
+/* ===== Адаптив ===== */
+@media (max-width: 768px) {
+    .site-header {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    .main-nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .logo-text {
+        font-size: 1.4rem;
+        letter-spacing: 2px;
+    }
+
+    .jade-eye {
+        width: 65px;
+        height: 65px;
+        transform: translate(-50%, -58%) rotate(-10deg);
+    }
+
+    main {
+        padding: 1rem;
+    }
+
+    .hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .zigzag-grid {
+        gap: 2rem;
+    }
+
+    .feature-card, .example-card {
+        align-self: center !important;
+        max-width: 100%;
+        padding: 2rem 1.5rem;
+        border-left: none;
+        border-right: none;
+        border-top: 4px solid var(--accent);
+    }
+
+    .feature-icon {
+        width: 60px;
+        height: 60px;
+    }
+
+    .blob-1 {
+        width: 300px;
+        height: 300px;
+    }
+
+    .blob-2 {
+        width: 250px;
+        height: 250px;
+    }
+
+    .blob-3 {
+        display: none;
+    }
+
+    .expense-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+
+    .expense-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+}
+/* ===== Шапка: Авторизованный пользователь ===== */
+.nav-username {
+    color: var(--accent-text);
+    font-weight: 500;
+    margin-right: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.logout-btn {
+    width: auto;
+    padding: 0.35rem 0.9rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    text-decoration: none;
+}

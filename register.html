@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация — The Jade Eye</title>
+    <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dark-theme">
+    <div class="bg-decorations">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <header class="site-header">
+        <a href="index.html" class="logo-container">
+            <svg class="jade-eye" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M50 10 C80 10, 95 40, 95 50 C95 60, 80 90, 50 90 C20 90, 5 60, 5 50 C5 40, 20 10, 50 10 Z" fill="none" stroke="currentColor" stroke-width="6" />
+                <path d="M20 50 Q50 10 80 50 Q50 90 20 50 Z" fill="none" stroke="currentColor" stroke-width="4" />
+                <circle cx="50" cy="50" r="18" fill="currentColor" />
+                <circle cx="50" cy="50" r="8" fill="#121212" />
+                <path d="M10 60 Q40 95 90 60" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" />
+            </svg>
+            <span class="logo-text">The Jade Eye</span>
+        </a>
+        <nav class="main-nav" aria-label="Основная навигация">
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="dashboard.html">Дашборд</a></li>
+                <li><a href="catalog.html">Все расходы</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+                <li><a href="login.html">Вход</a></li>
+                <li>
+                    <button id="theme-toggle" class="theme-btn" title="Сменить тему" aria-label="Сменить тему">
+                        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5" opacity="0.35" />
+                            <path d="M18.5 14.5 A7 7 0 1 1 9.5 5.5 A5.5 5.5 0 0 0 18.5 14.5 Z" fill="currentColor" />
+                        </svg>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Регистрация</h1>
+        <div class="card login-card">
+            <h2>Создать аккаунт</h2>
+            <p class="subtitle">Присоединяйтесь к The Jade Eye.</p>
+
+            <div id="reg-error" class="error-text mb-2 hidden"></div>
+
+            <form id="register-form" novalidate>
+                <div class="field">
+                    <label for="name">Ваше имя</label>
+                    <input type="text" id="name" required placeholder="Иван Иванов">
+                    <span class="error-msg" id="name-error"></span>
+                </div>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required placeholder="your@email.com">
+                    <span class="error-msg" id="email-error"></span>
+                </div>
+                <div class="field">
+                    <label for="password">Пароль (мин. 6 символов)</label>
+                    <input type="password" id="password" required placeholder="••••••••">
+                    <span class="error-msg" id="password-error"></span>
+                </div>
+                <button type="submit" id="submit-btn">Зарегистрироваться</button>
+            </form>
+
+            <p class="mt-2 text-center">
+                Уже есть аккаунт? <a href="login.html">Войти</a>
+            </p>
+        </div>
+    </main>
+
+    <footer class="site-footer"><p>&copy; 2025 The Jade Eye.</p></footer>
+
+    <script src="js/auth.js"></script>
+    <script src="js/theme.js"></script>
+    <script>
+                document.getElementById('register-form').addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const name = document.getElementById('name').value;
+                    const email = document.getElementById('email').value;
+                    const password = document.getElementById('password').value;
+                    const btn = document.getElementById('submit-btn');
+                    const errorDiv = document.getElementById('reg-error');
+
+                    btn.disabled = true;
+                    btn.textContent = 'Создание...';
+                    errorDiv.classList.add('hidden');
+
+                    try {
+                        const res = await fetch(`${API_URL}/register`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ name, email, password })
+                        });
+
+                        const data = await res.json();
+
+                        if (!res.ok) throw new Error(data.detail || 'Ошибка регистрации');
+
+                        localStorage.setItem('jade_token', data.access_token);
+                        localStorage.setItem('jade_user', JSON.stringify(data.user));
+                        window.location.href = 'dashboard.html';
+
+                    } catch (err) {
+                        errorDiv.textContent = err.message;
+                        errorDiv.classList.remove('hidden');
+                    } finally {
+                        btn.disabled = false;
+                        btn.textContent = 'Зарегистрироваться';
+                    }
+                });
+    </script>
+</body>
+</html>
