@@ -1184,3 +1184,55 @@ button {
     .logout-btn:hover {
         color: var(--danger);
     }
+/* ===== Гостевое меню (Вход / Регистрация) ===== */
+.nav-auth-group {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-left: 0.5rem;
+    padding-left: 1.2rem;
+    border-left: 1px solid var(--border);
+}
+
+.nav-login-link {
+    color: var(--text);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color var(--transition);
+}
+
+    .nav-login-link:hover {
+        color: var(--accent-text);
+    }
+
+.nav-register-btn {
+    background: var(--accent);
+    color: #000;
+    padding: 0.4rem 1.2rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: opacity var(--transition), transform 0.1s;
+    text-decoration: none;
+}
+
+    .nav-register-btn:hover {
+        opacity: 0.85;
+        color: #000;
+    }
+
+    .nav-register-btn:active {
+        transform: scale(0.98);
+    }
+
+/* Адаптив для мобильных (убираем линию, если меню переносится) */
+@media (max-width: 768px) {
+    .nav-auth-group {
+        margin-left: 0;
+        padding-left: 0;
+        border-left: none;
+        width: 100%;
+        justify-content: center;
+        margin-top: 0.5rem;
+    }
+}

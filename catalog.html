@@ -29,13 +29,15 @@
         <nav class="main-nav" aria-label="Основная навигация">
             <ul>
                 <li><a href="index.html">Главная</a></li>
+                <li><a href="contacts.html">Контакты</a></li>
+
                 <li data-requires-auth class="hidden"><a href="dashboard.html">Дашборд</a></li>
                 <li data-requires-auth class="hidden"><a href="catalog.html" aria-current="page">Все расходы</a></li>
 
-                <li><a href="contacts.html">Контакты</a></li>
-
-                <li data-requires-guest><a href="login.html">Вход</a></li>
-                <li data-requires-guest><a href="register.html">Регистрация</a></li>
+                <li data-requires-guest class="nav-auth-group">
+                    <a href="login.html" class="nav-login-link">Вход</a>
+                    <a href="register.html" class="nav-register-btn">Регистрация</a>
+                </li>
 
                 <li data-requires-auth class="nav-divider hidden"></li>
                 <li data-requires-auth class="nav-user-wrapper hidden">
